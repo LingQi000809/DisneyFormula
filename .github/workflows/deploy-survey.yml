@@ -1,6 +1,6 @@
 # Copies the survey site (index.html, clips.js, excerpts_8s_anonymized/) from
 # ExploratoryExperiment/pilot/ into the public repo song-recognition-survey,
-# served at https://lingqi0809.github.io/song-recognition-survey/.
+# served at https://lingqi000809.github.io/song-recognition-survey/.
 # Runs on every push to master that touches those files, or manually from the
 # Actions tab ("Run workflow").
 #

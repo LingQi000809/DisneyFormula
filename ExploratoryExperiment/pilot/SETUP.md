@@ -39,7 +39,7 @@ In `index.html`, replace `PASTE_YOUR_WEB_APP_URL_HERE` with that URL.
 ## 4. GitHub Pages
 
 The survey is served from a separate public repo, **`song-recognition-survey`**, at
-`https://lingqi0809.github.io/song-recognition-survey/`. The repo name becomes the last part of the link, so rename both together if you want a different one. You keep working in DisneyFormula as usual. A GitHub Action (`.github/workflows/deploy-survey.yml`) copies `index.html`, `clips.js` and `excerpts_8s_anonymized/` to the site repo whenever you push changes to them. Nothing else from DisneyFormula is published, so DisneyFormula can stay private.
+`https://lingqi000809.github.io/song-recognition-survey/`. The repo name becomes the last part of the link, so rename both together if you want a different one. You keep working in DisneyFormula as usual. A GitHub Action (`.github/workflows/deploy-survey.yml`) copies `index.html`, `clips.js` and `excerpts_8s_anonymized/` to the site repo whenever you push changes to them. Nothing else from DisneyFormula is published, so DisneyFormula can stay private.
 
 **One-time setup**
 
@@ -50,7 +50,7 @@ The survey is served from a separate public repo, **`song-recognition-survey`**,
    - Choose an expiration date that covers the survey period, then copy the token.
 3. **Store the token in DisneyFormula.** Open the DisneyFormula repo's **Settings → Secrets and variables → Actions → New repository secret**. Name it `SITE_DEPLOY_TOKEN` and paste the token.
 4. **Push DisneyFormula:** `git add -A && git commit -m "Add pilot survey" && git push`.
-5. Open DisneyFormula's **Actions** tab and wait for **Deploy survey site** to show a green check, which takes about 30 s. Pages needs another minute or so, then the survey is live at `https://lingqi0809.github.io/song-recognition-survey/`.
+5. Open DisneyFormula's **Actions** tab and wait for **Deploy survey site** to show a green check, which takes about 30 s. Pages needs another minute or so, then the survey is live at `https://lingqi000809.github.io/song-recognition-survey/`.
 
 If DisneyFormula's own **Settings → Pages** is turned on from earlier, turn it off. Otherwise the survey is also reachable under the old long link.
 

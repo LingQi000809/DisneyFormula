@@ -580,6 +580,10 @@
             /* Estimated length shown on the welcome page, in minutes (rough guide:
                15 s per excerpt + 1 min for the questions). Update it with DEMO_N. */
             var EST_MINUTES = 20;
+            /* Set to true to close the survey: every visitor sees a "closed" page
+               instead of the welcome page. Anyone who already has the survey open
+               can still finish. Set back to false to reopen. */
+            var CLOSED = true;
             var S = {
                 screen: "welcome",
                 k: 0,
@@ -687,6 +691,7 @@
                         results: total,
                         screened: total,
                         taken: total,
+                        closed: 0,
                         resume: 3 + S.k
                     }[S.screen];
                 $("prog").style.width = (step / total * 100) + "%";
@@ -703,6 +708,7 @@
                     results: results,
                     screened: screened,
                     taken: taken,
+                    closed: closed,
                     resume: resume
                 })[screen]();
                 stage.classList.remove("enter");
@@ -1044,6 +1050,13 @@
                     '<p class="lede">Each person can take part once, and your earlier response is already recorded. Nothing more is needed from you, and you can close this page.</p>';
             }
 
+            function closed() {
+                stage.innerHTML =
+                    '<div class="eyebrow">Survey closed</div>' +
+                    '<h2>This survey has closed.</h2>' +
+                    '<p class="lede">Thank you for your interest. The survey is no longer accepting responses, and you can close this page.</p>';
+            }
+
             /* ---------- submit + results ---------- */
             function connected() {
                 return /^https:\/\/script\.google(usercontent)?\.com\//.test(window.SCRIPT_URL || "");
@@ -1171,7 +1184,7 @@
                 });
             }
 
-            go(store(function(ls) {
+            go(CLOSED ? "closed" : store(function(ls) {
                 return ls.getItem(SCREENED_KEY);
             }) ? "screened" : loadProgress() ? "resume" : "welcome");
         })();
