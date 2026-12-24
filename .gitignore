@@ -2,4 +2,8 @@ Arts/
 DisneyCorpus/*_full/
 */pilot/excerpts_8s/
 */pilot/private/
-*/pilot/loudness_report.csv
+*/pilot/loudness_report.csv*/final/excerpts_8s/
+*/final/gated/
+*/final/private/
+*/final/.site_build/
+__pycache__/

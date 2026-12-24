@@ -1,11 +1,11 @@
 # Copies the survey site (index.html, clips.js, excerpts_8s_anonymized/) from
-# ExploratoryExperiment/pilot/ into the public repo song-recognition-survey,
-# served at https://lingqi000809.github.io/song-recognition-survey/.
+# ExploratoryExperiment/pilot/ into the public repo disney-pages,
+# served at https://lingqi000809.github.io/disney-pages/.
 # Runs on every push to master that touches those files, or manually from the
 # Actions tab ("Run workflow").
 #
 # One-time setup (see ExploratoryExperiment/pilot/SETUP.md, step 4):
-#   - create the public repo song-recognition-survey and turn on Pages
+#   - create the public repo disney-pages and turn on Pages
 #   - add a token with write access to it as the secret SITE_DEPLOY_TOKEN
 
 name: Deploy survey site
@@ -25,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE_REPO: LingQi000809/song-recognition-survey
+  SITE_REPO: LingQi000809/disney-pages
   SITE_DIR: . # files go at the top of the site repo
 
 jobs:

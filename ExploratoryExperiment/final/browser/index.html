@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Final stimuli · Disney Formula</title>
+<style>
+  :root {
+    --bg: #f4f2ee;
+    --card: #ffffff;
+    --ink: #1f1d1a;
+    --ink-2: #605b54;
+    --ink-3: #8f8980;
+    --line: #e4e0d9;
+    --hover: #faf8f4;
+    --playing: #eaf2fd;
+    --accent: #1b64be;
+
+    /* ordinal ramp (one hue, dark -> light): Yes / middle / No */
+    --ord-1: #1757ac;
+    --ord-2: #338ced;
+    --ord-3: #84b9f3;
+    --ord-na: #d6d2cb;
+    --none: #c4bdb1;   /* neutral warm grey: "not related" */
+
+    /* origin (categorical slots 1-3) */
+    --disney: #257de0;
+    --musical: #f47230;
+    --pop: #00b894;
+
+    /* singer gender */
+    --female: #6a4ce2;
+    --male: #f2a600;
+
+    --danger: #c62828;
+    --radius: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-size: 14px; line-height: 1.4; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 24px 48px; }
+
+  header h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600; font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em;
+  }
+  header p { margin: 0; color: var(--ink-2); }
+
+  /* tabs */
+  .tabs {
+    display: inline-flex; gap: 4px; margin: 22px 0 8px; padding: 4px; flex-wrap: wrap;
+    background: #e6e1d8; border-radius: 999px;
+  }
+  .tab {
+    appearance: none; font: inherit; cursor: pointer; border: none; background: transparent;
+    padding: 8px 22px; border-radius: 999px; color: var(--ink-2);
+    display: inline-flex; align-items: baseline; gap: 8px; transition: background .12s, color .12s;
+  }
+  .tab:hover { background: rgba(255,255,255,.6); color: var(--ink); }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tab b { font-size: 14px; font-weight: 600; }
+  .tab small { font-size: 12px; opacity: .8; font-variant-numeric: tabular-nums; }
+  .tab[aria-selected="true"] {
+    background: var(--accent); color: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,.15), 0 2px 6px rgba(27,100,190,.25);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .toolbar { display: flex; align-items: center; gap: 10px; margin: 18px 0 10px; flex-wrap: wrap; }
+  .toolbar h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 auto 0 0; font-weight: 600; }
+  .btn {
+    appearance: none; font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 7px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  }
+  .btn:hover { border-color: #cfc9bf; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #1757ac; }
+  .kbd { color: var(--ink-3); font-size: 12px; }
+  .kbd kbd { font: inherit; font-size: 11px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--card); }
+
+  /* variable cards */
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ink-2); font-size: 12px; margin: 0 0 10px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 12px; }
+  .card h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+  .card h3 small { font-weight: 400; color: var(--ink-3); }
+  .bar-row { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 8px; margin: 5px 0; }
+  .bar-row .lbl { font-size: 12px; color: var(--ink-2); }
+  .bar { display: flex; gap: 2px; height: 20px; }
+  .seg {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden;
+    cursor: default;
+  }
+  .seg:first-child { border-radius: 4px 0 0 4px; }
+  .seg:last-child { border-radius: 0 4px 4px 0; }
+  .seg:only-child { border-radius: 4px; }
+  .seg.dark { color: #fff; }
+  .seg.light { color: var(--ink); }
+  .card .keys { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 8px; font-size: 11px; color: var(--ink-2); }
+  .card .keys span { display: inline-flex; align-items: center; gap: 5px; }
+  .card .note { font-size: 11px; color: var(--ink-3); margin-top: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #f0ede7; color: var(--ink); white-space: nowrap; }
+  .chip b { font-weight: 600; color: var(--ink-2); margin-left: 3px; font-variant-numeric: tabular-nums; }
+  .theme-row { display: grid; grid-template-columns: 58px 1fr; gap: 8px; margin: 6px 0; align-items: start; }
+  .theme-row .lbl { font-size: 12px; color: var(--ink-2); padding-top: 2px; }
+
+  .rec-grid { display: grid; grid-template-columns: 58px 1fr 40px; gap: 4px 8px; align-items: center; font-size: 12px; }
+  .rec-grid .grp { grid-column: 1 / -1; font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+  .rec-track { height: 14px; background: #f0ede7; border-radius: 4px; overflow: hidden; }
+  .rec-fill { height: 100%; border-radius: 0 4px 4px 0; }
+  .rec-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+  /* table */
+  .table-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; margin-top: 4px; }
+  table { border-collapse: collapse; width: 100%; min-width: 980px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 13px; color: var(--ink); font-weight: 600; background: #f7f5f1; white-space: nowrap; }
+  th.group-head { text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+  th.sub-head { font-weight: 500; color: var(--ink-2); font-size: 12px; padding-top: 3px; }
+  th[data-tip] { cursor: help; }
+  tbody tr:hover { background: var(--hover); }
+  tr.group td { background: #f7f5f1; font-size: 12px; font-weight: 600; color: var(--ink-2); padding: 6px 10px; }
+  tr.playing, tr.playing:hover { background: var(--playing); }
+  td { white-space: nowrap; }
+  td:nth-child(2) { white-space: normal; min-width: 200px; }
+  td:nth-child(8) { white-space: normal; max-width: 150px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th.num { text-align: right; }
+  .song { font-weight: 600; }
+  .sub { color: var(--ink-3); font-size: 12px; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; }
+  .collapsed { text-decoration: underline dotted var(--ink-3); text-underline-offset: 3px; cursor: help; }
+  .hi { font-weight: 700; color: var(--accent); }
+  .na { color: var(--ink-3); }
+  a.src { color: var(--ink-2); text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  a.src:hover { color: var(--accent); text-decoration: underline; }
+
+  /* play button with progress ring */
+  .play {
+    position: relative; width: 32px; height: 32px; border-radius: 50%; border: none; padding: 0;
+    background: #f0ede7; color: var(--ink); cursor: pointer; display: grid; place-items: center;
+  }
+  .play:hover { background: #e6e2da; }
+  .play svg.ring { position: absolute; inset: 0; transform: rotate(-90deg); pointer-events: none; }
+  .play svg.ring circle { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
+  .play .icon { width: 12px; height: 12px; position: relative; }
+  .play.missing { background: #fde8e8; color: var(--danger); cursor: not-allowed; }
+  .is-playing .play { background: var(--accent); color: #fff; }
+
+  .gates { display: flex; gap: 3px; }
+  .gate {
+    appearance: none; font: inherit; font-size: 11px; font-variant-numeric: tabular-nums;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+    border-radius: 5px; padding: 2px 5px; cursor: pointer; min-width: 30px;
+  }
+  .gate:hover { border-color: var(--accent); color: var(--accent); }
+  .gate.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .gate.missing { border-color: #f3b8b8; color: var(--danger); cursor: not-allowed; }
+
+  #tip {
+    position: fixed; pointer-events: none; z-index: 10; background: #1f1d1a; color: #fff;
+    font-size: 12px; padding: 5px 8px; border-radius: 6px; max-width: 320px; opacity: 0; transition: opacity .08s;
+  }
+
+  footer { margin-top: 28px; color: var(--ink-2); font-size: 12.5px; max-width: 880px; }
+  footer p { margin: 0 0 6px; }
+  .error { background: #fde8e8; color: var(--danger); padding: 12px 14px; border-radius: 8px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Final stimuli</h1>
+    <p>48 eight-second excerpts: 8 Disney songs and 8 controls per period.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <main id="panels"></main>
+
+</div>
+<div id="tip" role="tooltip"></div>
+<audio id="player" preload="none"></audio>
+
+<script>
+// ---- configuration -------------------------------------------------------
+const AUDIO_BASE = "../excerpts_8s/";   // <clip>.mp3
+const GATE_BASE  = "../gated/";         // <clip>_<gate>ms.mp3
+const AUDIO_EXT  = ".mp3";
+const GATES_MS   = [250, 500, 1000, 2000, 4000, 8000];
+const GAP_MS     = 700;                 // pause between clips in "Play all"
+
+const ERAS = [
+  { id: "1", name: "Classic period",     range: "1937–1988" },
+  { id: "2", name: "Renaissance period", range: "1989–2009" },
+  { id: "3", name: "Revival period",     range: "2010–2026" },
+];
+
+// ---- categories (display collapsing) -------------------------------------
+// Every category has one fixed colour, used the same way in every card.
+const ORD = { Yes: "var(--ord-1)", Mid: "var(--ord-2)", No: "var(--ord-3)", NA: "var(--ord-na)" };
+const VARS = {
+  origin: {
+    title: "Origin",
+    cats: [["Disney", "var(--disney)", true], ["Musical", "var(--musical)", false], ["Pop", "var(--pop)", true]],
+    get: r => r.origin === "Disney" ? "Disney" : r.origin === "Pop" ? "Pop" : "Musical",
+  },
+  gender: {
+    title: "Singer gender",
+    cats: [["Female", "var(--female)", true], ["Male", "var(--male)", false]],
+    get: r => r.gender,
+  },
+  animated: {
+    title: "Animated",
+    cats: [["Yes", ORD.Yes, true], ["No", ORD.No, false]],
+    get: r => r.animated.startsWith("Yes") ? "Yes" : "No",
+  },
+  fantasy: {
+    title: "Fantasy",
+    cats: [["Yes", ORD.Yes, true], ["No", ORD.No, false]],
+    get: r => /^yes/i.test(r.fantasy) ? "Yes" : "No",
+  },
+  iwant: {
+    title: "“I Want” song",
+    cats: [["Yes", ORD.Yes, true], ["No", ORD.No, false]],
+    get: r => /^yes/i.test(r.iwant) ? "Yes" : "No",
+  },
+  lead: {
+    title: "Lead character",
+    cats: [["Yes", ORD.Yes, true], ["Co-lead", ORD.Mid, true], ["No", ORD.No, false], ["N/A (pop)", ORD.NA, false]],
+    get: r => /^n\/a/i.test(r.lead) ? "N/A (pop)" : /co-lead/i.test(r.lead) ? "Co-lead" : /^yes/i.test(r.lead) ? "Yes" : "No",
+  },
+  influence: {
+    title: "Disney influence",
+    sub: "control songs only",
+    controlsOnly: true,
+    cats: [["Influenced by Disney (ex-employee, rival, etc.)", ORD.Yes, true],
+           ["Joined Disney after this work", ORD.No, false],
+           ["Not related to Disney", "var(--none)", false]],
+    get: r => /^influence/i.test(r.influence) ? "Influenced by Disney (ex-employee, rival, etc.)"
+            : /^later only/i.test(r.influence) ? "Joined Disney after this work" : "Not related to Disney",
+  },
+};
+const BAR_VARS = ["origin", "gender", "animated", "fantasy", "iwant", "influence"];
+
+const themeKey = r => {
+  const first = r.theme.split("/")[0].replace(/\(.*?\)/g, "").trim();
+  return first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
+};
+const pct = s => (s === "" || s == null) ? null : parseFloat(s);
+const isDisney = r => r.origin === "Disney";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---- state ---------------------------------------------------------------
+let DATA = [];
+const byEra = {};           // era id -> ordered rows (Disney by year, then controls by year)
+const missing = new Set();  // urls that failed
+const audio = document.getElementById("player");
+let current = null;         // { era, idx, gate|null }
+let queue = null;           // { era } while "Play all" runs
+let gapTimer = null;
+let activeEra = "1";
+
+const clipUrl = r => AUDIO_BASE + encodeURIComponent(r.clip) + AUDIO_EXT;
+const gateUrl = (r, g) => GATE_BASE + encodeURIComponent(r.clip) + "_" + g + "ms" + AUDIO_EXT;
+
+// ---- rendering -------------------------------------------------------------
+function segColorClass(dark) { return dark ? "dark" : "light"; }
+
+function stackedBar(label, rows, v) {
+  const counts = new Map(v.cats.map(([c]) => [c, 0]));
+  rows.forEach(r => { const c = v.get(r); counts.set(c, (counts.get(c) || 0) + 1); });
+  const total = rows.length || 1;
+  const segs = v.cats.filter(([c]) => counts.get(c) > 0).map(([c, col, dark]) => {
+    const n = counts.get(c);
+    const names = rows.filter(r => v.get(r) === c).map(r => r.song).join(", ");
+    return `<div class="seg ${segColorClass(dark)}" style="flex:${n} 1 0;background:${col}"
+      data-tip="<b>${esc(label)} · ${esc(c)}: ${n} of ${rows.length}</b><br>${esc(names)}">${n}</div>`;
+  }).join("");
+  return `<div class="bar-row"><span class="lbl">${label}</span><div class="bar">${segs}</div></div>`;
+}
+
+function varCard(key, disney, control) {
+  const v = VARS[key];
+  const keys = v.cats.map(([c, col]) => `<span><i class="sw" style="background:${col}"></i>${c}</span>`).join("");
+  const keysStyle = v.controlsOnly ? ' style="flex-direction:column"' : "";
+  return `<div class="card">
+    <h3>${v.title}${v.sub ? ` <small>· ${v.sub}</small>` : ""}</h3>
+    ${v.controlsOnly ? "" : stackedBar("Disney", disney, v)}
+    ${stackedBar("Control", control, v)}
+    <div class="keys"${keysStyle}>${keys}</div>
+  </div>`;
+}
+
+function themeCard(disney, control) {
+  const chips = rows => {
+    const m = new Map();
+    rows.forEach(r => m.set(themeKey(r), (m.get(themeKey(r)) || 0) + 1));
+    return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([t, n]) => {
+        const songs = rows.filter(r => themeKey(r) === t).map(r => `${r.song} (${r.theme})`).join("<br>");
+        return `<span class="chip" data-tip="${esc(songs)}">${esc(t)}<b>${n}</b></span>`;
+      }).join("");
+  };
+  return `<div class="card"><h3>Theme <small>· first keyword</small></h3>
+    <div class="theme-row"><span class="lbl">Disney</span><div class="chips">${chips(disney)}</div></div>
+    <div class="theme-row"><span class="lbl">Control</span><div class="chips">${chips(control)}</div></div>
+  </div>`;
+}
+
+function recCard(disney, control) {
+  const mean = (rows, f) => {
+    const v = rows.map(r => pct(r[f])).filter(x => x != null);
+    return v.length ? { m: v.reduce((a, b) => a + b, 0) / v.length, n: v.length } : null;
+  };
+  const line = (label, rows, f, col) => {
+    const s = mean(rows, f);
+    if (!s) return `<span>${label}</span><div class="rec-track"></div><span class="rec-val na">–</span>`;
+    return `<span>${label}</span>
+      <div class="rec-track" data-tip="${label}: mean ${s.m.toFixed(1)}% over ${s.n} excerpts"><div class="rec-fill" style="width:${s.m}%;background:${col}"></div></div>
+      <span class="rec-val">${s.m.toFixed(0)}%</span>`;
+  };
+  return `<div class="card"><h3>Recognized in pilot <small>· mean</small></h3>
+    <div class="rec-grid">
+      <span class="grp">Listeners aged under 30</span>
+      ${line("Disney", disney, "rec_u30", "var(--disney)")}
+      ${line("Control", control, "rec_u30", "var(--musical)")}
+      <span class="grp">Listeners aged 30 and over</span>
+      ${line("Disney", disney, "rec_o30", "var(--disney)")}
+      ${line("Control", control, "rec_o30", "var(--musical)")}
+    </div>
+  </div>`;
+}
+
+function cell(full, shown) {
+  if (!full) return `<span class="na">–</span>`;
+  return full.trim() === shown ? esc(shown) : `<span class="collapsed" data-tip="${esc(full)}">${esc(shown)}</span>`;
+}
+
+function recCell(s) {
+  const v = pct(s);
+  if (v == null) return `<span class="na" data-tip="Not piloted">–</span>`;
+  return v >= 50 ? `<span class="hi">${v}%</span>` : `${v}%`;
+}
+
+const ICON_PLAY  = `<svg class="icon" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>`;
+const ICON_PAUSE = `<svg class="icon" viewBox="0 0 12 12"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor"/></svg>`;
+const RING_R = 14.5, RING_C = 2 * Math.PI * RING_R;
+
+function row(r, era, idx) {
+  const origin = VARS.origin.get(r);
+  const oc = VARS.origin.cats.find(c => c[0] === origin)[1];
+  const gates = GATES_MS.map(g => `<button class="gate" data-era="${era}" data-idx="${idx}" data-gate="${g}"
+      data-tip="Play first ${g / 1000} s">${g / 1000}</button>`).join("");
+  return `<tr data-era="${era}" data-idx="${idx}">
+    <td><button class="play" data-era="${era}" data-idx="${idx}" aria-label="Play ${esc(r.song)}">
+      <svg class="ring" viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="${RING_R}"
+        stroke-dasharray="${RING_C}" stroke-dashoffset="${RING_C}"/></svg>${ICON_PLAY}</button></td>
+    <td><div class="song">${esc(r.song)}</div><div class="sub">${esc(r.source)} · ${esc(r.year)}</div></td>
+    <td><span class="badge" ${origin !== r.origin ? `data-tip="${esc(r.origin)}"` : ""}><i class="sw" style="background:${oc}"></i>${origin}</span></td>
+    <td><span class="badge"><i class="sw" style="background:${r.gender === "Female" ? "var(--female)" : "var(--male)"}"></i>${esc(r.gender)}</span></td>
+    <td>${cell(r.iwant, VARS.iwant.get(r))}</td>
+    <td>${cell(r.fantasy, VARS.fantasy.get(r))}</td>
+    <td>${cell(r.animated, VARS.animated.get(r))}</td>
+    <td>${esc(r.theme)}</td>
+    <td class="num">${recCell(r.rec_u30)}</td>
+    <td class="num">${recCell(r.rec_o30)}</td>
+    <td><div class="gates">${gates}</div></td>
+  </tr>`;
+}
+
+function render() {
+  const tabs = document.getElementById("tabs");
+  const panels = document.getElementById("panels");
+  tabs.innerHTML = ERAS.map(e => `<button class="tab" role="tab" data-era="${e.id}" aria-selected="false"><b>${e.name}</b><small>${e.range}</small></button>`).join("");
+
+  panels.innerHTML = ERAS.map(e => {
+    const rows = byEra[e.id];
+    const disney = rows.filter(isDisney), control = rows.filter(r => !isDisney(r));
+    let idx = 0;
+    const body = [["Disney", disney], ["Controls", control]].map(([g, rs]) =>
+      `<tr class="group"><td colspan="11">${g} · ${rs.length}</td></tr>` + rs.map(r => row(r, e.id, idx++)).join("")
+    ).join("");
+    return `<section class="panel" id="panel-${e.id}" role="tabpanel">
+      <div class="toolbar"><h2>Variables · Disney vs control</h2></div>
+      <div class="cards">
+        ${BAR_VARS.map(k => varCard(k, disney, control)).join("")}
+        ${recCard(disney, control)}
+      </div>
+      <div class="toolbar">
+        <h2>Excerpts</h2>
+        <span class="kbd"><kbd>Space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> previous/next</span>
+        <button class="btn primary" data-action="playall" data-era="${e.id}">▶ Play all</button>
+        <button class="btn" data-action="stop">■ Stop</button>
+      </div>
+      <div class="table-card"><table>
+        <thead><tr>
+          <th rowspan="2"></th><th rowspan="2">Song</th><th rowspan="2">Origin</th><th rowspan="2">Singer</th>
+          <th rowspan="2">“I Want” song</th><th rowspan="2">Fantasy</th><th rowspan="2">Animated</th><th rowspan="2">Theme</th>
+          <th colspan="2" class="group-head" data-tip="Share of pilot listeners who named the song or its film/musical. Pilot groups: about 12–13 under 30 and 7 aged 30+ per clip. Pop songs weren't piloted.">Recognized in pilot</th>
+          <th rowspan="2" data-tip="Play the first 0.25–8 seconds of the excerpt">Gates (seconds)</th>
+        </tr><tr>
+          <th class="num sub-head">Age under 30</th><th class="num sub-head">Age 30 and over</th>
+        </tr></thead>
+        <tbody>${body}</tbody>
+      </table></div>
+    </section>`;
+  }).join("");
+}
+
+// ---- tabs / hash ------------------------------------------------------------
+function showEra(id, updateHash = true) {
+  activeEra = id;
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.era === id)));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + id));
+  if (updateHash) history.replaceState(null, "", "#era" + id);
+}
+function eraFromHash() {
+  const m = location.hash.match(/^#era([123])$/);
+  return m ? m[1] : "1";
+}
+
+// ---- playback -----------------------------------------------------------------
+function rowEl(era, idx) { return document.querySelector(`tr[data-era="${era}"][data-idx="${idx}"]`); }
+function playBtn(era, idx) { return document.querySelector(`.play[data-era="${era}"][data-idx="${idx}"]`); }
+
+function setRing(btn, frac) {
+  const c = btn && btn.querySelector("circle");
+  if (c) c.style.strokeDashoffset = RING_C * (1 - Math.max(0, Math.min(1, frac)));
+}
+
+function clearUI() {
+  document.querySelectorAll("tr.playing").forEach(tr => tr.classList.remove("playing", "is-playing"));
+  document.querySelectorAll(".gate.on").forEach(b => b.classList.remove("on"));
+  document.querySelectorAll(".play").forEach(b => {
+    if (!b.classList.contains("missing")) b.querySelector(".icon").outerHTML = ICON_PLAY;
+    setRing(b, 0);
+  });
+}
+
+function updateUI() {
+  clearUI();
+  if (!current) return;
+  const tr = rowEl(current.era, current.idx);
+  if (!tr) return;
+  tr.classList.add("playing");
+  if (current.gate) {
+    const g = tr.querySelector(`.gate[data-gate="${current.gate}"]`);
+    if (g && !audio.paused) g.classList.add("on");
+  } else {
+    const b = playBtn(current.era, current.idx);
+    if (!audio.paused) { tr.classList.add("is-playing"); b.querySelector(".icon").outerHTML = ICON_PAUSE; }
+    setRing(b, audio.duration ? audio.currentTime / audio.duration : 0);
+  }
+}
+
+function markMissing(url, era, idx, gate) {
+  missing.add(url);
+  const tr = rowEl(era, idx);
+  if (!tr) return;
+  const el = gate ? tr.querySelector(`.gate[data-gate="${gate}"]`) : tr.querySelector(".play");
+  if (el) {
+    el.classList.add("missing");
+    el.dataset.tip = "Missing file: " + url;
+    if (!gate) el.querySelector(".icon").outerHTML = `<svg class="icon" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2"/></svg>`;
+  }
+}
+
+function play(era, idx, gate = null) {
+  clearTimeout(gapTimer);
+  const r = byEra[era][idx];
+  const url = gate ? gateUrl(r, gate) : clipUrl(r);
+  if (missing.has(url)) { if (queue) advance(); return; }
+  current = { era, idx, gate };
+  audio.src = url;
+  audio.currentTime = 0;
+  audio.play().catch(() => {});   // errors arrive via the 'error' event
+  updateUI();
+  if (queue) rowEl(era, idx)?.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+
+function toggle(era, idx, gate = null) {
+  const same = current && current.era === era && current.idx === idx && current.gate === gate;
+  if (same && !audio.paused) { audio.pause(); queue = null; return; }
+  if (same && audio.paused && audio.currentTime > 0 && !audio.ended) { audio.play(); return; }
+  queue = null;
+  play(era, idx, gate);
+}
+
+function advance() {
+  if (!queue || !current) return;
+  const next = current.idx + 1;
+  if (next >= byEra[queue.era].length) { stop(); return; }
+  play(queue.era, next);
+}
+
+function step(delta) {
+  const era = current ? current.era : activeEra;
+  const n = byEra[era].length;
+  const idx = current ? Math.max(0, Math.min(n - 1, current.idx + delta)) : (delta > 0 ? 0 : n - 1);
+  play(era, idx);
+}
+
+function stop() {
+  queue = null;
+  clearTimeout(gapTimer);
+  audio.pause();
+  current = null;
+  updateUI();
+}
+
+audio.addEventListener("timeupdate", () => {
+  if (current && !current.gate && audio.duration) setRing(playBtn(current.era, current.idx), audio.currentTime / audio.duration);
+});
+audio.addEventListener("play", updateUI);
+audio.addEventListener("pause", updateUI);
+audio.addEventListener("ended", () => {
+  if (current && !current.gate) setRing(playBtn(current.era, current.idx), 1);
+  if (queue) {
+    gapTimer = setTimeout(advance, GAP_MS);
+    updateUI();
+  } else {
+    current = null;
+    updateUI();
+  }
+});
+audio.addEventListener("error", () => {
+  if (!current || !audio.src) return;
+  const r = byEra[current.era][current.idx];
+  markMissing(current.gate ? gateUrl(r, current.gate) : clipUrl(r), current.era, current.idx, current.gate);
+  if (queue) advance(); else { current = null; updateUI(); }
+});
+
+// ---- events ---------------------------------------------------------------------
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, a");
+  if (!t) return;
+  if (t.classList.contains("tab")) return showEra(t.dataset.era);
+  if (t.classList.contains("play")) return toggle(t.dataset.era, +t.dataset.idx);
+  if (t.classList.contains("gate")) return toggle(t.dataset.era, +t.dataset.idx, +t.dataset.gate);
+  if (t.dataset.action === "playall") { queue = { era: t.dataset.era }; return play(t.dataset.era, 0); }
+  if (t.dataset.action === "stop") return stop();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.code === "Space") {
+    e.preventDefault();
+    if (!current) { queue = null; play(activeEra, 0); }
+    else if (audio.paused) audio.play(); else audio.pause();
+  } else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+});
+window.addEventListener("hashchange", () => showEra(eraFromHash(), false));
+
+// tooltip
+const tip = document.getElementById("tip");
+document.addEventListener("mouseover", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.innerHTML = t.dataset.tip;
+  tip.style.opacity = 1;
+});
+document.addEventListener("mousemove", e => {
+  if (tip.style.opacity !== "1") return;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + 12, y = e.clientY + 14;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 12;
+  if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+});
+
+// check every audio file up front so missing ones are marked before anyone clicks
+function probeFiles() {
+  ERAS.forEach(e => byEra[e.id].forEach((r, idx) => {
+    const check = (url, gate) => fetch(url, { method: "HEAD" })
+      .then(res => { if (!res.ok) markMissing(url, e.id, idx, gate); })
+      .catch(() => markMissing(url, e.id, idx, gate));
+    check(clipUrl(r), null);
+    GATES_MS.forEach(g => check(gateUrl(r, g), g));
+  }));
+}
+
+// ---- boot -------------------------------------------------------------------------
+fetch("data.json")
+  .then(r => { if (!r.ok) throw new Error(`data.json: HTTP ${r.status}`); return r.json(); })
+  .then(rows => {
+    DATA = rows;
+    const byYear = (a, b) => (+a.year - +b.year) || a.song.localeCompare(b.song);
+    ERAS.forEach(e => {
+      const rs = DATA.filter(r => String(r.era) === e.id);
+      byEra[e.id] = [...rs.filter(isDisney).sort(byYear), ...rs.filter(r => !isDisney(r)).sort(byYear)];
+    });
+    render();
+    showEra(eraFromHash(), false);
+    probeFiles();
+  })
+  .catch(err => {
+    document.getElementById("panels").innerHTML =
+      `<div class="error">Couldn't load data.json (${esc(err.message)}). Open this page through a local server, e.g. <code>python3 -m http.server</code>, not as a file.</div>`;
+  });
+</script>
+</body>
+</html>
