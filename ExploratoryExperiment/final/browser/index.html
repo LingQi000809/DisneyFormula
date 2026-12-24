@@ -120,13 +120,16 @@
   .rec-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
 
   /* table */
-  .table-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; margin-top: 4px; }
+  .table-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: clip; margin-top: 4px; }
+  thead { position: sticky; top: 0; z-index: 2; }
+  thead tr:last-child th { box-shadow: inset 0 -1px 0 var(--line); }
+  /* narrow windows: allow sideways scrolling instead (header no longer sticks) */
+  @media (max-width: 1040px) { .table-card { overflow-x: auto; } }
   table { border-collapse: collapse; width: 100%; min-width: 980px; }
   th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
   th { font-size: 13px; color: var(--ink); font-weight: 600; background: #f7f5f1; white-space: nowrap; }
   th.group-head { text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 3px; }
   th.sub-head { font-weight: 500; color: var(--ink-2); font-size: 12px; padding-top: 3px; }
-  th[data-tip] { cursor: help; }
   tbody tr:hover { background: var(--hover); }
   tr.group td { background: #f7f5f1; font-size: 12px; font-weight: 600; color: var(--ink-2); padding: 6px 10px; }
   tr.playing, tr.playing:hover { background: var(--playing); }
@@ -405,8 +408,8 @@ function render() {
         <thead><tr>
           <th rowspan="2"></th><th rowspan="2">Song</th><th rowspan="2">Origin</th><th rowspan="2">Singer</th>
           <th rowspan="2">“I Want” song</th><th rowspan="2">Fantasy</th><th rowspan="2">Animated</th><th rowspan="2">Theme</th>
-          <th colspan="2" class="group-head" data-tip="Share of pilot listeners who named the song or its film/musical. Pilot groups: about 12–13 under 30 and 7 aged 30+ per clip. Pop songs weren't piloted.">Recognized in pilot</th>
-          <th rowspan="2" data-tip="Play the first 0.25–8 seconds of the excerpt">Gates (seconds)</th>
+          <th colspan="2" class="group-head">Recognized in pilot</th>
+          <th rowspan="2">Gates (seconds)</th>
         </tr><tr>
           <th class="num sub-head">Age under 30</th><th class="num sub-head">Age 30 and over</th>
         </tr></thead>
