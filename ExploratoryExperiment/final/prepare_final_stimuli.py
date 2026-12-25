@@ -24,7 +24,8 @@ Outputs (next to this script):
     excerpts_8s_anonymized/clip_<id>.mp3
     gated_anonymized/clip_<id>_<gate>ms.mp3
     private/clip_map.csv, private/key.csv  never publish       (git-ignored)
-    loudness_report.csv, manifest.csv      every file with measured duration
+    loudness_report.csv, manifest.csv      every file with measured duration (no IDs)
+    private/manifest_anonymized.csv        same, with anonymized file + clip_id
 
 Usage:
     python3 prepare_final_stimuli.py
@@ -173,7 +174,10 @@ def main():
 
     # ---- 4. reports + private key ---------------------------------------
     st.write_csv(out / "loudness_report.csv", report)
-    st.write_csv(out / "manifest.csv", manifest)
+    # public manifest has no IDs; the ID <-> name version stays in private/
+    st.write_csv(d_private / "manifest_anonymized.csv", manifest)
+    st.write_csv(out / "manifest.csv",
+                 [{k: v for k, v in m.items() if k not in ("anonymized_file", "clip_id")} for m in manifest])
 
     st.write_csv(map_path, [
         {"clip_id": ids[n], "clip_name": n, "origin": by_name[n]["origin"],
